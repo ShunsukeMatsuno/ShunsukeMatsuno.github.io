@@ -55,6 +55,8 @@ module:
     target: content/research/mandatory-voluntary-disclosure-dynamic-market-for-lemons/Aghamolla-Matsuno-Mandatory-vs-Voluntary-Disclosure-Dynamic-Market-for-Lemons.pdf
   - source: static/papers/Leadership_Matsuno.pdf
     target: content/research/corporate-culture-conformity-coordination/Matsuno-How-Does-Corporate-Culture-Create-Value.pdf
+  - source: static/papers/supplementary-material_How-Does-Corporate-Culture-Create-Value.pdf
+    target: content/research/corporate-culture-conformity-coordination/Matsuno-How-Does-Corporate-Culture-Create-Value-Supplementary-Material.pdf
   - source: static/papers/PCAOB_dynamic.pdf
     target: content/research/pcaob-monitoring-auditor-effort/Liu-Matsuno-PCAOB-Monitoring-and-Auditor-Effort.pdf
   - source: static/papers/StrategicPatenting.pdf
