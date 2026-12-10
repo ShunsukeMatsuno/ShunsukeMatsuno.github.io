@@ -7,7 +7,7 @@
     {{ range (where .Pages "Params.hidden" "!=" true).ByWeight }}
       {{- $coauthors := slice -}}
       {{- range .Params.authors }}{{ if ne . "Shunsuke Matsuno" }}{{ $coauthors = $coauthors | append . }}{{ end }}{{ end -}}
-      <p>“{{ .RenderString .Title }},” {{ .Params.year }}
+      <p><span class="paper-title">“{{ .RenderString .Title }},”</span> {{ .Params.year }}
         {{- with $coauthors }} (with {{ partial "author_list.html" . }}){{ end }}
         {{ partial "paper_links.html" . }}
         {{- with .Params.status }}<br>
