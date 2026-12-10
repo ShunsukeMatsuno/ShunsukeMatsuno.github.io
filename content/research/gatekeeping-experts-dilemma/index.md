@@ -10,7 +10,7 @@ same_as:
   - "https://ideas.repec.org/p/arx/papers/2511.00031.html"
 pdf: "Matsuno-Gatekeeping-Experts-Dilemma.pdf"
 supplementary: "Matsuno-Gatekeeping-Experts-Dilemma-Supplementary-Material.pdf"
-abstract_open: true
+abstract_open: false
 keywords: [
   "Gatekeepers", "Strategic Communication", "Auditing", "Veto Bargaining", "Transparency", "Expertise", "Information Design",
   "Strategic Vagueness", "Cheap Talk", "Bayesian Persuasion", "Auditor Independence", "Audit Quality", "Auditor-Client Negotiation",
