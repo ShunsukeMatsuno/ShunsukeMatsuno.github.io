@@ -1,5 +1,7 @@
 {{- /* Google Scholar (Highwire Press) tags + schema.org ScholarlyArticle for paper pages. */ -}}
 {{- if and .IsPage (eq .Section "research") -}}
+{{- /* Work in progress (`work_in_progress: true`): no citation_* tags, so Google Scholar does not index it as a paper. */ -}}
+{{- if not .Params.work_in_progress }}
 <meta name="citation_title" content="{{ .Title }}">
 {{- range .Params.authors }}
 <meta name="citation_author" content="{{ . }}">
@@ -12,6 +14,7 @@
 <meta name="citation_language" content="en">
 {{- with .Keywords }}
 <meta name="citation_keywords" content="{{ delimit . "; " }}">
+{{- end }}
 {{- end }}
 {{- $authors := slice -}}
 {{- range .Params.authors -}}
