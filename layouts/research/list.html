@@ -3,8 +3,16 @@
   <div class="content research-list">
     {{ .Content }}
 
-    <h2 id="working-papers">Working Papers</h2>
-    {{ range (where .Pages "Params.hidden" "!=" true).ByWeight }}
+    {{- $papers := where .Pages "Params.hidden" "!=" true -}}
+    {{- $groups := slice
+      (dict "id" "working-papers" "heading" "Working Papers" "pages" (where $papers "Params.work_in_progress" "!=" true))
+      (dict "id" "work-in-progress" "heading" "Work in Progress" "pages" (where $papers "Params.work_in_progress" true))
+    -}}
+    {{ range $groups }}
+      {{- $g := . -}}
+      {{- with $g.pages }}
+    <h2 id="{{ $g.id }}">{{ $g.heading }}</h2>
+    {{ range .ByWeight }}
       {{- $coauthors := slice -}}
       {{- range .Params.authors }}{{ if ne . "Shunsuke Matsuno" }}{{ $coauthors = $coauthors | append . }}{{ end }}{{ end -}}
       <p><span class="paper-title">“{{ .RenderString .Title }},”</span> {{ .Params.year }}
@@ -17,6 +25,8 @@
       <div style="display:none;" id="ExpandContent"{{ if .Params.abstract_open }} data-expanded="true"{{ end }}><br>
         {{ .Content }}
       </div>
+    {{ end }}
+      {{- end }}
     {{ end }}
   </div>
 {{ end }}

@@ -3,7 +3,7 @@
   <div class="content paper">
     <p class="paper-meta">
       {{ partial "author_list.html" .Params.authors }}<br>
-      {{ .Params.year }}{{ with .Params.status }}, <em>{{ . }}</em>{{ end }}
+      {{ .Params.year }}{{ with .Params.status }}, <em>{{ . }}</em>{{ else }}{{ if .Params.work_in_progress }}, <em>Work in progress</em>{{ end }}{{ end }}
     </p>
     <p class="paper-links">{{ partial "paper_links.html" . }}</p>
 

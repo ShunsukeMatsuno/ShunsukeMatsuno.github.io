@@ -48,4 +48,6 @@ description: >-
   To add a paper: create a new folder with an index.md like the others,
   put the PDF in static/papers/, and add a mount for it in config.yaml.
   Set `hidden: true` in a paper's front matter to keep it off the list.
+  Set `work_in_progress: true` to list it under "Work in Progress" instead of
+  "Working Papers" (no PDF or SSRN link needed).
 -->
