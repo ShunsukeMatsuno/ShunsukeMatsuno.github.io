@@ -1,10 +1,69 @@
 #!/usr/bin/env bash
-# Manually trigger the "Deploy Hugo Website to GitHub Pages" workflow using GitHub CLI,
+# Optionally push unpushed local commits, manually trigger the
+# "Deploy Hugo Website to GitHub Pages" workflow using GitHub CLI,
 # then optionally watch the run.
 
 # Set these variables as needed
 REPO="shunsukematsuno/shunsukematsuno.github.io"  # Replace with your repo if different
 WORKFLOW_NAME="Deploy Hugo Website to GitHub Pages"
+REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# Check for unpushed committed changes before triggering deployment
+branch=$(git -C "$REPO_DIR" rev-parse --abbrev-ref HEAD 2>/dev/null)
+upstream=$(git -C "$REPO_DIR" rev-parse --abbrev-ref --symbolic-full-name '@{u}' 2>/dev/null)
+push_args=()
+
+if [ -z "$upstream" ] && [ -n "$branch" ] && [ "$branch" != "HEAD" ]; then
+  if git -C "$REPO_DIR" show-ref --verify --quiet "refs/remotes/origin/$branch"; then
+    upstream="origin/$branch"
+    push_args=(-u origin "$branch")
+  fi
+fi
+
+if [ -n "$upstream" ]; then
+  unpushed_count=$(git -C "$REPO_DIR" rev-list --count "$upstream..HEAD" 2>/dev/null || echo 0)
+  if [ "$unpushed_count" -gt 0 ]; then
+    echo "You have $unpushed_count unpushed commit(s) on '$branch' (ahead of '$upstream'):"
+    echo
+    git -C "$REPO_DIR" --no-pager log --oneline --no-decorate --color=auto "$upstream..HEAD"
+    echo
+    git -C "$REPO_DIR" --no-pager diff --stat --color=auto "$upstream..HEAD"
+    echo
+
+    while true; do
+      if ! read -r -p "Do you want to push these changes first? [Y/n/c]: " push_choice; then
+        echo
+        echo "Cancelled."
+        exit 1
+      fi
+      push_choice=${push_choice:-Y}
+      case "$push_choice" in
+        [Yy]|[Yy][Ee][Ss])
+          if ! git -C "$REPO_DIR" push "${push_args[@]}"; then
+            echo "Failed to push changes. Aborting."
+            exit 1
+          fi
+          echo
+          break
+          ;;
+        [Nn]|[Nn][Oo])
+          echo "Skipping push; proceeding with remote state."
+          echo
+          break
+          ;;
+        [Cc]|[Cc][Aa][Nn][Cc][Ee][Ll])
+          echo "Cancelled."
+          exit 1
+          ;;
+        *)
+          echo "Invalid choice '$push_choice'. Please enter Y (push), n (skip), or c (cancel)."
+          ;;
+      esac
+    done
+  fi
+elif [ -n "$branch" ] && [ "$branch" != "HEAD" ]; then
+  echo "Note: branch '$branch' has no upstream tracking branch; skipping unpushed-commit check."
+fi
 
 # Get the workflow ID for the deploy workflow (last column of `gh workflow list`)
 WORKFLOW_ID=$(gh workflow list --repo "$REPO" | grep "$WORKFLOW_NAME" | awk '{print $NF}')
