@@ -5,6 +5,9 @@ This website is built with [Hugo](https://gohugo.io/).
 
 
 # Memo
+## HTML papers
+- [Manual workflow and reader template](paper-html/README.md)
+
 ## assets
 - `scss` overrides the default bootstrap configurations of the theme
 - `cv` contains the tex sources of cv. Edit cv here. In the build workflow, only `cv.pdf` is copied to `static`.

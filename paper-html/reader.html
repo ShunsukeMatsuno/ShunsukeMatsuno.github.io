@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Paper title | Authors</title>
+  <!-- For offline reading, replace this link with embedded Alegreya font faces. -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400..900;1,400..900&amp;display=swap"/>
+  <style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#212529;font:19px/1.55 Alegreya,Georgia,'Liberation Serif',serif}
+a[href],summary{color:#013f0d;cursor:pointer;text-decoration:underline;text-decoration-color:#aec9bd;text-underline-offset:.17em}
+a[href]:hover,summary:hover{color:#0a4033;text-decoration-color:currentColor}
+.mobile,.ack>summary,footer,.back{font:1rem/1.4 Alegreya,Georgia,serif}
+.layout{width:min(1110px,90vw);margin:3.5rem auto;display:grid;grid-template-columns:235px minmax(0,735px);gap:7%}
+nav{align-self:start;position:sticky;top:2rem;max-height:calc(100dvh - 4rem);overflow:auto;scrollbar-width:thin;scrollbar-color:#d7dcd9 transparent;font-size:.95rem;line-height:1.4}
+nav a[href],.mobile a[href]{display:block;padding:4px 1px;color:#212529;text-decoration:none}
+nav a:hover,.mobile a:hover{text-decoration:underline}
+summary{font-weight:600}
+nav>details>summary{padding-bottom:.9rem;color:#212529;font-size:1.1rem;text-decoration:none;position:sticky;top:0;background:white;z-index:1}
+.layout:has(>nav>details:not([open])){grid-template-columns:1fr minmax(0,735px) 1fr;gap:0}
+.bookmark{--arrow:25px;position:relative;padding-left:var(--arrow)}
+.bookmark>.branch>summary{position:absolute;left:0;top:0;width:var(--arrow);height:30px;display:grid;place-items:center;list-style:none;padding:0;color:#466456;border-radius:3px}
+.branch>summary::-webkit-details-marker{display:none}
+.branch>summary:before{content:"";border:solid currentColor;border-width:0 1.5px 1.5px 0;width:6px;height:6px;transform:rotate(-45deg)}
+.branch[open]>summary:before{transform:rotate(45deg)}
+.branch>summary:hover,.branch>summary:focus-visible{background:#edf3ef}
+.branch>summary:focus-visible{outline-offset:-2px}
+.branch>div{margin:.1rem 0 .45rem .15rem;padding-left:.85rem;border-left:1px solid #ccdacf;font-size:.92em}
+.branch>div a[href]{color:#345546}
+.branch[open]{padding-bottom:.1rem}
+.bookmark:has(>.branch[open])>a{font-weight:700}
+@media(max-width:1100px){.bookmark{--arrow:38px}.bookmark>.branch>summary{height:42px}.bookmark a[href]{min-height:42px;padding:10px 0}.branch>div{font-size:.96em}}
+.mobile{display:none}
+article{min-width:0;overflow-wrap:anywhere}
+header{line-height:1.4;margin-bottom:1.6rem}
+.paper-title{font-size:1.8rem;line-height:1.25;font-weight:400;letter-spacing:-.2px;margin:0 0 1.5rem;text-wrap:balance}
+.paper-meta{font-size:1rem;color:#383f45;margin:0 0 .4rem}
+.paper-links{font-size:.8rem;margin:0;word-spacing:.3em}
+.paper-links a[href]{display:inline-block;text-decoration:none;padding:5px 0}
+.paper-links a[href]:hover{text-decoration:underline}
+h3,h4,h5{line-height:1.18;text-wrap:balance;font-weight:500;letter-spacing:-.02em}
+h3{font-size:1.4rem;margin:1.35em 0 .5em}
+h4{font-size:1.28rem}h5{font-weight:bold;font-size:1.04em}
+h4,h5{margin:1.5em 0 .5em}
+.titlemark{color:#16614f;margin-right:.28em}
+p{margin:.78em 0}p:empty{display:none}
+.abstracttitle{font-size:1.06rem;line-height:1.4;font-weight:bold;margin:0 0 .3rem}
+.abstract p{margin-top:0}
+.abstract,.description,.ack,.thebibliography,.footnote-text{font-size:.92em}
+.description{margin:1em 0}.description dt,.description dd,.description p{display:inline;margin:0}.description dd:after{content:"";display:block}
+.ack{padding:.8em 0;border-block:1px solid #e1e5dd}
+.ack summary{font-size:14px}
+figure{margin:2em 0}figcaption{font-size:.96em;margin-bottom:.6em}.id,[class^=cmbx],.head{font-weight:700}
+img{width:100%;height:auto;display:block}.cmti-12{font-style:italic}
+.small-caps{font-variant:small-caps}
+.newtheorem{margin:1.5em 0;padding:.2em 1em;border-left:3px solid #67917e;background:#f5f7f2}
+.thebibliography dd{margin:0 0 1em;padding-left:1.5em;text-indent:-1.5em}
+.scroll{max-width:100%;overflow-x:auto;overflow-y:hidden}
+.scroll{margin:1.1em 0}table{width:100%;border:0}td.eq-no{width:1%;white-space:nowrap}
+math{font-family:'Latin Modern Math',math;font-size:1em}
+math[display=block]{padding:6px 0}
+.footnote-mark a{text-decoration:none}sup{line-height:0}.footnote-text{margin-bottom:1.2em}.footnote-text p{display:inline}
+.back{margin-left:.4em;font-size:13px}footer{margin-top:40px}
+.footnote-text:has(:target),.newtheorem:has(:target),table:has(:target),dd:has(:target){background:#fff1c8}
+@media(max-width:1100px){.layout{display:block;width:min(90vw,735px);margin:2rem auto}nav{display:none}.mobile{display:block}body{font-size:18px}}
+@media(max-width:768px){.paper-title{font-size:1.45rem;margin-bottom:1.2rem}.paper-links{font-size:.95rem;word-spacing:.7em}header{margin-bottom:.9rem}}
+@media(max-width:540px){body{font-size:17px}.newtheorem{padding:0 12px}}
+@media print{nav,.paper-links,.mobile,footer{display:none}.layout{display:block;width:100%}}
+.cases mtable{border:none!important}
+math[display=block]{overflow:visible}
+article>math[display=block],p>math[display=block]{display:block math;overflow-x:auto;overflow-y:hidden}
+@media(max-width:540px){.scroll td{padding:0}.cases mtd{padding-inline:2px}.cases mspace.quad{width:.18em}}
+.scroll .scroll{overflow:visible;margin:0}.scroll{padding-block:3px}.scroll>math{min-width:max-content}
+@media(max-width:540px){.scroll math{font-size:.91em}}
+@media(max-width:640px){.longmath{display:inline-block;max-width:100%;overflow-x:auto;vertical-align:middle;padding-block:2px}.longmath math{min-width:max-content}}
+h2{font-size:1.58rem;line-height:1.25;font-weight:400;margin:1.7em 0 .5em}
+nav{padding-right:12px}
+.supp{font-weight:650;border-top:1px solid #cedcd1;margin-top:8px;padding-top:12px}
+#supplement{border-top:1px solid #9eb7ae;padding-top:1em}
+.algorithm{margin:2em 0;padding:1.2em;background:#f5f7f2;border-block:1px solid #b8cdbf;font-size:.93em}
+.algorithm h5{margin:0 0 .8em;padding-bottom:.6em;border-bottom:1px solid #cedcd1;font-weight:normal}
+.algorithm .alg-line{padding:3px 0 3px var(--gap,0px);margin:0;line-height:1.5}
+.depth1{--gap:1em}.depth2{--gap:2em}.depth3{--gap:3em}.depth4{--gap:4em}
+.algorithm .depth0,.algorithm .separated{margin-top:.8em}
+@media(max-width:1100px){.mobile{position:sticky;top:0;background:#fff;z-index:3;border-bottom:1px solid #dbe4db;margin-bottom:1.2rem}.mobile summary{padding:11px 0;color:#212529;text-decoration:none}.mobile>div{max-height:65vh;overflow:auto;padding-bottom:16px}.layout{margin-top:1.6rem}.algorithm{padding:10px}.algorithm .alg-line{padding-left:calc(var(--gap,0px)*.65)}}
+.fig-note{font-size:.91em;color:#38483f;line-height:1.5}
+.supp-intro{font:1rem/1.55 Alegreya,Georgia,serif;display:grid;gap:.45em;margin:1.25em 0 2em;padding-left:1em;border-left:2px solid #bccfc4}
+.supp-intro a{width:fit-content}
+html{scroll-padding-top:60px}
+.scroll:target{background:#fff1c8}
+#supplement:target,.algorithm:target,h3:target,h4:target{background:transparent;color:#145946}
+.algorithm:target{border-color:#16614f}
+@media(max-width:1100px){.mobile>div{border-bottom:1px solid #dbe4db}.mobile a{padding:8px 0}}
+.example-end{display:inline-block;font-size:.7em;color:#385748;margin-left:.22em}
+a:focus-visible,summary:focus-visible,.scroll:focus-visible,.longmath:focus-visible{outline:2px solid #16614f;outline-offset:3px}
+.paragraphHead{display:block;margin-top:1.45em;margin-bottom:.25em}
+@media(max-width:1100px){.mobile summary{font-weight:550}}
+h2.sectionHead,h2.likesectionHead{margin:1.35em 0 .5em}
+h3.subsectionHead{font-size:1.35rem}
+h4.subsubsectionHead{font-size:1.04em;font-weight:bold}
+h3.subsectionHead,h4.subsubsectionHead{margin:1.5em 0 .5em}
+.proof-jump,.proof-back,.supp-pdf{font:.95rem/1.45 Alegreya,Georgia,serif;letter-spacing:normal}
+.proof-jump{display:inline-block;margin:0 0 .75em}.proof-back{white-space:nowrap;margin-left:.45em}
+.supp-pdf{margin-top:-.35em}
+.footnote-text .footnote-mark{margin-right:.23em}
+.footnote-text .back{display:inline-block;padding-block:4px}
+@media(max-width:768px){h2{font-size:1.35rem}h3,h3.subsectionHead{font-size:1.24rem}h4{font-size:1.17rem}.mobile a{min-height:40px}}
+/* Let long equations keep their full width and wrap the label to its own row. */
+.equation,.equation tbody{display:block}
+.equation tr{display:flex;align-items:center;flex-wrap:wrap;gap:0 6px}
+.equation td:first-child{min-width:0;flex:1 1 max-content}
+.equation td.eq-no{width:auto;flex:none;margin-left:auto;line-height:1.35}
+.equation .scroll{overflow-x:auto;overflow-y:hidden}
+.scroll,.longmath{scrollbar-width:thin;scrollbar-color:#648276 #e9efe9}
+.scroll:focus-visible,.longmath:focus-visible{outline-offset:-2px}
+.footnote-mark a[id^=from]:target{background:#ffe298;outline:2px solid #daa23c}
+h2:target,#abstract:target h2{color:#145946}
+figure:has(:target) figcaption,figure:target figcaption{background:#fff1c8}
+.zoom{display:block;width:100%;border:0;background:transparent;color:#16614f;padding:0;cursor:zoom-in}
+.zoom:after{display:block;content:"Enlarge figure ↗";text-align:right;padding:6px 2px;font:13px system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px}
+.zoom:hover:after{color:#0a4033}
+button:focus-visible,.image-area:focus-visible{outline:2px solid #16614f;outline-offset:2px}
+dialog{background:#fffefa;border:0;max-width:96vw;max-height:94dvh;padding:14px;margin:auto;color:inherit}
+dialog::backdrop{background:rgba(12,26,20,.7)}
+.image-tools{display:flex;align-items:center;justify-content:space-between;font:15px/1.3 system-ui,sans-serif;gap:12px;margin:0 0 12px}
+.image-tools button{padding:10px 14px;background:#16614f;color:white;border:0;cursor:pointer;font:inherit}
+.image-area{overflow:auto;max-height:68dvh;max-width:100%}
+.image-area img{width:auto;max-width:max(1100px,84vw)}
+html:has(dialog[open]){overflow:hidden}
+@media print{.zoom:after,dialog,.proof-jump,.proof-back,.back{display:none}body{font-size:11pt}.scroll{overflow:visible}.scroll math{font-size:.82em}figure,.algorithm .alg-line,.scroll{break-inside:avoid}}
+.mml-underline{border-bottom:1px solid currentColor}
+.joined{white-space:nowrap}
+.mml-underline>mo{font-size:.08em;color:transparent}
+mtd.align-odd,mtd[columnalign="right"]{text-align:right}
+mtd.align-even,mtable.cases mtd,mtd[columnalign="left"]{text-align:left}
+@media(max-width:640px){
+.longmath:not([tabindex]){vertical-align:baseline;padding:0;overflow:visible}
+.longmath[tabindex]{padding-block:5px;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
+}
+.mml-overline{border-top:1px solid currentColor;padding-top:.05em}
+.mml-overline>mo{font-size:.08em;color:transparent}
+.algorithm .cmti-12{color:#425948}
+@media print{.equation .scroll,.scroll,.longmath[tabindex]{overflow:visible}.scroll math{min-width:0}.ack summary{color:inherit;text-decoration:none}}
+  </style>
+</head>
+<body id="top">
+<div class="layout">
+  <nav aria-label="Contents">
+    <details open="open">
+      <summary>Contents</summary>
+      <!-- Desktop bookmarks. Copy these rows to the mobile list below. -->
+        <div>
+          <div class="bookmark"><a href="#abstract">Abstract</a></div>
+          <div class="bookmark">
+            <a href="#introduction">1 Introduction</a>
+            <details class="branch">
+              <summary aria-label="Subsections of 1 Introduction"></summary>
+              <div><a href="#motivation">1.1 Motivation</a></div>
+            </details>
+          </div>
+          <div class="bookmark"><a href="#references">References</a></div>
+          <div class="bookmark supp"><a href="#supplement">Supplementary Material</a></div>
+        </div>
+    </details>
+  </nav>
+
+  <main>
+    <article>
+      <header>
+        <h1 class="paper-title">Paper title</h1>
+        <p class="paper-meta">Authors<br/><time>Month Day, Year</time></p>
+        <!-- Replace the URLs with the paper's own links. Omit unavailable links. -->
+        <p class="paper-links">
+          <a href="SSRN_URL" target="_blank" rel="noopener" aria-label="Paper on SSRN">[SSRN]</a>
+          <a href="PDF_URL" target="_blank" rel="noopener" aria-label="Paper PDF">[pdf]</a>
+        </p>
+      </header>
+
+      <details class="mobile">
+        <summary>Contents</summary>
+        <!-- Mobile bookmarks. -->
+        <div>
+          <div class="bookmark"><a href="#abstract">Abstract</a></div>
+          <div class="bookmark">
+            <a href="#introduction">1 Introduction</a>
+            <details class="branch">
+              <summary aria-label="Subsections of 1 Introduction"></summary>
+              <div><a href="#motivation">1.1 Motivation</a></div>
+            </details>
+          </div>
+          <div class="bookmark"><a href="#references">References</a></div>
+          <div class="bookmark supp"><a href="#supplement">Supplementary Material</a></div>
+        </div>
+      </details>
+
+      <section class="abstract" id="abstract">
+        <h2 class="abstracttitle">Abstract</h2>
+        <p>Abstract text.</p>
+      </section>
+      <details class="ack">
+        <summary>Acknowledgments</summary>
+        <p>Acknowledgment text.</p>
+      </details>
+
+      <!-- Replace this sample outline with the converted body. -->
+      <h2 class="sectionHead" id="introduction"><span class="titlemark">1</span> Introduction</h2>
+      <h3 class="subsectionHead" id="motivation"><span class="titlemark">1.1</span> Motivation</h3>
+      <p>Paper text.</p>
+      <!-- Keep display MathML in a div with class="scroll" and figures in
+           figure elements with a figcaption, an image with alt text and a
+           paragraph with class="fig-note" when the figure has a note. -->
+      <h2 id="references">References</h2>
+      <h2 id="supplement">Supplementary Material</h2>
+      <!-- Append the supplement, its references and the combined notes here. -->
+    </article>
+    <footer><a href="#top">Back to top ↑</a></footer>
+  </main>
+</div>
+<dialog id="enlargement" aria-labelledby="image-title"><div class="image-tools"><strong id="image-title"></strong><button type="button" autofocus="autofocus">Close</button></div>
+<div class="image-area" tabindex="0" role="group" aria-label="Enlarged figure"></div></dialog>
+<script>
+const menu = document.querySelector('.mobile')
+menu.addEventListener('click', event => {
+  if (event.target.closest('a')) menu.open = false
+})
+document.addEventListener('keydown', event => {
+  if (!menu.open) return
+  if (event.key === 'Escape') {
+    menu.open = false
+    menu.querySelector('summary').focus()
+  }
+})
+const dialog = document.querySelector('#enlargement')
+const ack = document.querySelector('.ack')
+let ackWasOpen = false
+window.addEventListener('beforeprint', () => {
+  if (!ack) return
+  ackWasOpen = ack.open
+  ack.open = true
+})
+window.addEventListener('afterprint', () => { if (ack) ack.open = ackWasOpen })
+const closeButton = dialog.querySelector('button')
+closeButton.onclick = () => dialog.close()
+dialog.onclick = event => {
+  if (event.target === dialog) dialog.close()
+}
+dialog.onclose = () => dialog.querySelector('.image-area').replaceChildren()
+document.querySelectorAll('figure img').forEach(img => {
+  const zoom = document.createElement('button')
+  zoom.className = 'zoom'
+  zoom.type = 'button'
+  const caption = img.closest('figure').querySelector('figcaption').textContent.trim()
+  zoom.setAttribute('aria-label', 'Enlarge ' + caption)
+  zoom.setAttribute('aria-haspopup','dialog')
+  img.replaceWith(zoom)
+  zoom.append(img)
+  zoom.onclick = () => {
+    dialog.querySelector('#image-title').textContent = caption
+    const area = dialog.querySelector('.image-area')
+    area.replaceChildren(img.cloneNode())
+    dialog.showModal()
+    area.scrollTo(0,0)
+  }
+})
+// Keep horizontal scrolling accessible without creating hundreds of tab stops.
+const resize = new ResizeObserver(entries => {
+  for (const {target} of entries) {
+    if (target.scrollWidth > target.clientWidth + 1) {
+      target.tabIndex = 0
+      target.setAttribute('role','group')
+      target.setAttribute('aria-label','Scrollable formula. Use the left and right arrow keys.')
+    } else {
+      for (const name of ['tabindex','role','aria-label']) target.removeAttribute(name)
+    }
+  }
+})
+document.querySelectorAll('.scroll,.longmath').forEach(box => resize.observe(box))
+</script>
+</body>
+</html>
