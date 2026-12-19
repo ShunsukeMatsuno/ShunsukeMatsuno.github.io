@@ -3,7 +3,34 @@
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>Paper title | Authors</title>
+  <title>Paper title | Shunsuke Matsuno</title>
+  <meta name="description" content="One sentence summarizing the paper."/>
+  <link rel="canonical" href="https://shunsukematsuno.github.io/research/SLUG/html/"/>
+  <!-- Copy the abstract page's citation tags except citation_pdf_url. -->
+  <meta name="citation_title" content="Paper title"/>
+  <meta name="citation_author" content="Shunsuke Matsuno"/>
+  <meta name="citation_publication_date" content="YYYY"/>
+  <meta name="citation_abstract_html_url" content="https://shunsukematsuno.github.io/research/SLUG/"/>
+  <meta name="citation_language" content="en"/>
+  <!-- Copy the abstract page's ScholarlyArticle and change only its top-level url. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "name": "Paper title",
+    "headline": "Paper title",
+    "author": [{
+      "@type": "Person",
+      "@id": "https://shunsukematsuno.github.io/#person",
+      "name": "Shunsuke Matsuno",
+      "url": "https://shunsukematsuno.github.io/"
+    }],
+    "datePublished": "YYYY",
+    "url": "https://shunsukematsuno.github.io/research/SLUG/html/",
+    "sameAs": ["SSRN_URL"],
+    "inLanguage": "en"
+  }
+  </script>
   <!-- For offline reading, replace this link with embedded Alegreya font faces. -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400..900;1,400..900&amp;display=swap"/>
   <style>
@@ -169,7 +196,7 @@ mtd.align-even,mtable.cases mtd,mtd[columnalign="left"]{text-align:left}
     <article>
       <header>
         <h1 class="paper-title">Paper title</h1>
-        <p class="paper-meta">Authors<br/><time>Month Day, Year</time></p>
+        <p class="paper-meta"><a href="https://shunsukematsuno.github.io/" rel="author">Shunsuke Matsuno</a><br/><time datetime="YYYY-MM-DD">Month Day, Year</time></p>
         <!-- Replace the URLs with the paper's own links. Omit unavailable links. -->
         <p class="paper-links">
           <a href="SSRN_URL" target="_blank" rel="noopener" aria-label="Paper on SSRN">[SSRN]</a>
