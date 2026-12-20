@@ -121,8 +121,9 @@
   }
 }
 
-.research-list .paper-title {
+.research-list a.paper-title {
   font-size: 1.1em;
+  color: inherit !important;
 }
 
 // Paper pages

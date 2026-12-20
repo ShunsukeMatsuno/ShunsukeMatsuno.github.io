@@ -1,5 +1,6 @@
 ---
 title: Research
+aliases: ["/papers/"]
 metatags: [
   "Voluntary Disclosure",
   "Mandatory Disclosure",
