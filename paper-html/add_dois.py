@@ -55,7 +55,7 @@ CSS_SYNC_RULES = [
     ),
     (
         re.compile(r"\.entries a\[href\]:hover\{[^}]*\}"),
-        ".entries a[href]:hover{color:#0a4033;text-decoration:none}",
+        ".entries a[href]:hover{color:#1de9b6;text-decoration:none}",
     ),
 ]
 
