@@ -29,10 +29,11 @@ module:
   imports:
   - path: github.com/hugomods/images
   mounts:
-  # Publish standalone HTML readers as-is, outside Hugo's Markdown processing.
+  # Skip reader folders when building pages. Only the finished index.html
+  # is copied by the static mount below.
   - source: content
     target: content
-    files: ["! research/*/html/index.html"]
+    files: ["! research/*/html/**"]
   - source: static
     target: static
   - source: content/research

@@ -12,6 +12,8 @@ content/research/<slug>/
 
 Use the paper's actual PDF filenames in the `pdf` and `supplementary` fields of `index.md`. Omit unavailable files and fields. For a revision, replace files in place to keep their URLs. New papers need no changes to `config.yaml`. Its individual PDF entries preserve old `/papers/` links.
 
+Keep unfinished readers and private files outside the repository. Hugo publishes `html/index.html` even when the paper's `index.md` has `draft: true`. Copy the reader into place only when it is ready to share.
+
 ## For each paper
 
 1. **Match the draft.** Start with a private copy of the latest working LaTeX, the figures, the bibliography and any supplement. Open the matching PDFs. Check the date, authors, acknowledgments and presentation venues. An earlier arXiv upload can look identical in the body and still have the wrong title page.
