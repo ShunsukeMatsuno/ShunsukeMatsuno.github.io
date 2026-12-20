@@ -23,12 +23,17 @@
   {{- end }}
 
   {{- if .Site.IsDefault }}
-    {{- /* Paper PDFs, at their page-bundle URLs (same folder as the abstract page). */}}
+    {{- /* Paper PDFs and optional HTML readers, at their page-bundle URLs. */}}
     {{- with site.GetPage "/research" }}
       {{- range .Pages }}
         {{- range .Resources.Match "*.pdf" }}
         <url>
           <loc>{{ .Permalink }}</loc>
+        </url>
+        {{- end }}
+        {{- if fileExists (path.Join "content" .File.Dir "html/index.html") }}
+        <url>
+          <loc>{{ .Permalink }}html/</loc>
         </url>
         {{- end }}
       {{- end }}
