@@ -1,6 +1,16 @@
 # Making an HTML paper
 
-Make one standalone HTML file when a paper is ready to share. Keep the existing Hugo abstract and PDF pages. Use the [reader template](reader.html) for the full text. Both files in this folder are working references outside the published site.
+Keep each paper in one folder. For a paper with a supplement and an HTML reader, the folder looks like this.
+
+```text
+content/research/<slug>/
+  index.md
+  Paper.pdf
+  Supplement.pdf
+  html/index.html
+```
+
+Use the paper's actual PDF filenames in the `pdf` and `supplementary` fields of `index.md`. Omit unavailable files and fields. For a revision, replace files in place to keep their URLs. New papers need no changes to `config.yaml`. Its individual PDF entries preserve old `/papers/` links.
 
 ## For each paper
 
@@ -9,7 +19,7 @@ Make one standalone HTML file when a paper is ready to share. Keep the existing 
 3. **Assemble the reader.** Copy [reader.html](reader.html). Replace the sample material with the converted body, keeping the MathML and unique IDs. Bring in figure captions and notes, endnotes and both bibliographies. Make cross-references within the paper and supplement point to local `#id` targets. For offline use, put the images in data URLs and replace the font link with embedded Alegreya font faces.
 4. **Fill in the [search and citation metadata](#search-and-citation-metadata).** Use the Hugo abstract page as the source for each new paper and revision.
 5. **Check it against the PDFs.** Compare headings, equation numbers, accents and superscripts, algorithm steps, figure notes and references. Test a citation, a note and its return link, a proof, and links in both directions between paper and supplement. Try a phone width and a desktop width. Only wide formulas should need sideways scrolling.
-6. **Add the reader.** Save the finished file at `static/research/<slug>/html/index.html`, matching the folder in `content/research/<slug>/index.md`. The [paper links partial](../layouts/_partials/paper_links.html) checks for this file and puts `[html]` last, after `[supplementary material]` when present. It opens in the same tab. No front matter change is needed. Start `hugo server` and check the link on both the research list and the abstract page before the usual manual deployment. Leave generated `docs/` files alone.
+6. **Add the reader.** Save the finished file at `content/research/<slug>/html/index.html`. The [paper links partial](../layouts/_partials/paper_links.html) checks for this file and puts `[html]` last, after `[supplementary material]` when present. It opens in the same tab. No front matter change is needed. Start `hugo server` and check the link on both the research list and the abstract page before the usual manual deployment. Leave generated `docs/` files alone.
 
 The Gatekeeping preview used XeLaTeX and BibTeX for the reference copy and TeX4ht for HTML and MathML. The converter produced an intermediate page. The reader template supplies the layout, navigation and figure controls. Check the converted math separately even when every link works.
 

@@ -46,8 +46,10 @@ description: >-
 <!--
   The paper list is generated from the page bundles in this folder
   (one folder per paper; see layouts/research/list.html).
-  To add a paper: create a new folder with an index.md like the others,
-  put the PDF in static/papers/, and add a mount for it in config.yaml.
+  For a new paper, put index.md and the PDFs in content/research/<slug>/.
+  Set pdf and supplementary in index.md to the filenames you use.
+  Add html/index.html in the same folder for an optional HTML reader.
+  No config.yaml changes are needed.
   Set `hidden: true` in a paper's front matter to keep it off the list.
   Set `work_in_progress: true` to list it under "Work in Progress" instead of
   "Working Papers" (no PDF or SSRN link needed).

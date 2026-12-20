@@ -3,4 +3,4 @@
 {{- with .Params.ssrn }}<a href="{{ . }}" target="_blank" style="font-size: 0.8rem;" class="{{ $cls }}" aria-label="SSRN page for {{ $.Title }}">[SSRN]</a>{{ end }}
 {{- with .Params.pdf }}{{ with $.Resources.GetMatch . }} <a href="{{ .RelPermalink }}" target="_blank" style="font-size: 0.8rem;" class="{{ $cls }}" aria-label="PDF of {{ $.Title }}">[pdf]</a>{{ end }}{{ end }}
 {{- with .Params.supplementary }}{{ with $.Resources.GetMatch . }} <a href="{{ .RelPermalink }}" target="_blank" style="font-size: 0.8rem;" class="{{ $cls }}" aria-label="Supplementary material for {{ $.Title }} (PDF)">[supplementary material]</a>{{ end }}{{ end }}
-{{- if fileExists (path.Join "static" .File.Dir "html/index.html") }} <a href="{{ .RelPermalink }}html/" style="font-size: 0.8rem;" class="{{ $cls }}" aria-label="Full HTML text of {{ .Title }}">[html]</a>{{ end -}}
+{{- if fileExists (path.Join "content" .File.Dir "html/index.html") }} <a href="{{ .RelPermalink }}html/" style="font-size: 0.8rem;" class="{{ $cls }}" aria-label="Full HTML text of {{ .Title }}">[html]</a>{{ end -}}
