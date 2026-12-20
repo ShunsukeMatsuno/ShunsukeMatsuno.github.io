@@ -44,13 +44,17 @@ nav{align-self:start;position:sticky;top:2rem;max-height:calc(100dvh - 4rem);ove
 nav a[href],.mobile a[href]{display:block;padding:4px 1px;color:#212529;text-decoration:none}
 nav a:hover,.mobile a:hover{text-decoration:underline}
 summary{font-weight:600}
-nav>details>summary{padding-bottom:.9rem;color:#212529;font-size:1.1rem;text-decoration:none;position:sticky;top:0;background:white;z-index:1}
+nav>details>summary{padding-bottom:.9rem;color:#212529;font-size:1.1rem;font-weight:400;text-decoration:none;position:sticky;top:0;background:white;z-index:1}
 .layout:has(>nav>details:not([open])){grid-template-columns:1fr minmax(0,735px) 1fr;gap:0}
 .bookmark{--arrow:25px;position:relative;padding-left:var(--arrow)}
 .bookmark>.branch>summary{position:absolute;left:0;top:0;width:var(--arrow);height:30px;display:grid;place-items:center;list-style:none;padding:0;color:#466456;border-radius:3px}
 .branch>summary::-webkit-details-marker{display:none}
-.branch>summary:before{content:"";border:solid currentColor;border-width:0 1.5px 1.5px 0;width:6px;height:6px;transform:rotate(-45deg)}
-.branch[open]>summary:before{transform:rotate(45deg)}
+nav>details>summary,.mobile>summary,.ack>summary{list-style:none}
+nav>details>summary::-webkit-details-marker,.mobile>summary::-webkit-details-marker,.ack>summary::-webkit-details-marker{display:none}
+nav>details>summary:before,.mobile>summary:before,.ack>summary:before,.branch>summary:before{content:"";display:inline-block;width:10px;height:10px;background:linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 100% no-repeat}
+nav>details>summary:before,.mobile>summary:before,.ack>summary:before{margin-right:.45em;vertical-align:.05em;text-decoration:none}
+.branch>summary:before{width:9px;height:9px}
+nav>details[open]>summary:before,.mobile[open]>summary:before,.ack[open]>summary:before,.branch[open]>summary:before{background:linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat}
 .branch>summary:hover,.branch>summary:focus-visible{background:#edf3ef}
 .branch>summary:focus-visible{outline-offset:-2px}
 .branch>div{margin:.1rem 0 .45rem .15rem;padding-left:.85rem;border-left:1px solid #ccdacf;font-size:.92em}
@@ -76,8 +80,9 @@ p{margin:.78em 0}p:empty{display:none}
 .abstract p{margin-top:0}
 .abstract,.description,.ack,.thebibliography,.footnote-text{font-size:.92em}
 .description{margin:1em 0}.description dt,.description dd,.description p{display:inline;margin:0}.description dd:after{content:"";display:block}
-.ack{padding:.8em 0;border-block:1px solid #e1e5dd}
-.ack summary{font-size:14px}
+.ack{padding:.8em 0;border-bottom:1px solid #e1e5dd}
+.ack summary{font-size:14px;color:#212529;text-decoration:none}
+.ack summary:hover{color:#212529;text-decoration:none}
 figure{margin:2em 0}figcaption{font-size:.96em;margin-bottom:.6em}.id,[class^=cmbx],.head{font-weight:700}
 img{width:100%;height:auto;display:block}.cmti-12{font-style:italic}
 .small-caps{font-variant:small-caps}
@@ -122,7 +127,7 @@ html{scroll-padding-top:60px}
 .example-end{display:inline-block;font-size:.7em;color:#385748;margin-left:.22em}
 a:focus-visible,summary:focus-visible,.scroll:focus-visible,.longmath:focus-visible{outline:2px solid #16614f;outline-offset:3px}
 .paragraphHead{display:block;margin-top:1.45em;margin-bottom:.25em}
-@media(max-width:1100px){.mobile summary{font-weight:550}}
+@media(max-width:1100px){.mobile summary{font-weight:400}}
 h2.sectionHead,h2.likesectionHead{margin:1.35em 0 .5em}
 h3.subsectionHead{font-size:1.35rem}
 h4.subsubsectionHead{font-size:1.04em;font-weight:bold}
@@ -175,7 +180,7 @@ mtd.align-even,mtable.cases mtd,mtd[columnalign="left"]{text-align:left}
 <div class="layout">
   <nav aria-label="Contents">
     <details open="open">
-      <summary>Contents</summary>
+      <summary>Table of Contents</summary>
       <!-- Desktop bookmarks. Copy these rows to the mobile list below. -->
         <div>
           <div class="bookmark"><a href="#abstract">Abstract</a></div>
@@ -205,7 +210,7 @@ mtd.align-even,mtable.cases mtd,mtd[columnalign="left"]{text-align:left}
       </header>
 
       <details class="mobile">
-        <summary>Contents</summary>
+        <summary>Table of Contents</summary>
         <!-- Mobile bookmarks. -->
         <div>
           <div class="bookmark"><a href="#abstract">Abstract</a></div>
