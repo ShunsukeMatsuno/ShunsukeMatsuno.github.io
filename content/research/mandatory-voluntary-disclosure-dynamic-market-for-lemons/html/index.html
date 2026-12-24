@@ -63,6 +63,9 @@ a[href]:hover,summary:hover{color:#0a4033;text-decoration-color:currentColor}
 nav{align-self:start;position:sticky;top:2rem;max-height:calc(100dvh - 4rem);overflow:auto;scrollbar-width:thin;scrollbar-color:#d7dcd9 transparent;font-size:.95rem;line-height:1.4}
 nav a[href],.mobile a[href]{display:block;padding:4px 1px;color:#212529;text-decoration:none}
 nav a:hover,.mobile a:hover{text-decoration:underline}
+a.research-link[href]{display:inline-block;color:#013f0d;text-decoration:none;font-size:1rem;padding:.45rem 0;margin-bottom:.6rem}
+a.research-link[href]:hover{color:#1de9b6}
+@media(min-width:1101px),print{article>a.research-link[href]{display:none}}
 summary{font-weight:600}
 nav>details>summary{padding-bottom:.9rem;color:#212529;font-size:1.1rem;font-weight:400;text-decoration:none;position:sticky;top:0;background:white;z-index:1}
 .layout:has(>nav>details:not([open])){grid-template-columns:1fr minmax(0,735px) 1fr;gap:0}
@@ -284,7 +287,9 @@ mtable.align mtd.align-label{padding-left:.8em;text-align:right}
 </head>
 <body id="top">
 <div class="layout">
-<nav aria-label="Contents"><details open="open"><summary>Table of Contents</summary><div><div class="bookmark"><a href="#abstract">Abstract</a></div>
+<nav aria-label="Contents">
+<a class="research-link" href="/research/">← Research</a>
+<details open="open"><summary>Table of Contents</summary><div><div class="bookmark"><a href="#abstract">Abstract</a></div>
 <div class="bookmark"><a href="#introduction">1 Introduction</a><details class="branch"><summary aria-label="Subsections of 1 Introduction"></summary><div><a href="#related-literature">1.1 Related literature</a></div></details></div>
 <div class="bookmark"><a href="#model">2 Model</a></div>
 <div class="bookmark"><a href="#equilibrium">3 Equilibrium</a><details class="branch"><summary aria-label="Subsections of 3 Equilibrium"></summary><div><a href="#nodisclosure-benchmark">3.1 No-disclosure benchmark</a><a href="#voluntary-regime">3.2 Voluntary regime</a><a href="#mandatory-regime">3.3 Mandatory regime</a><a href="#welfare-and-efficiency-mandatory-vsvoluntary-disclosure">3.4 Welfare and efficiency: Mandatory vs. voluntary disclosure</a><a href="#discussion-of-results-and-implications-for-transparency-regulation">3.5 Discussion of results and implications for transparency regulation</a></div></details></div>
@@ -298,10 +303,11 @@ mtable.align mtd.align-label{padding-left:.8em;text-align:right}
 <main><article>
 <header>
 <h1 class="paper-title">Mandatory vs. Voluntary Disclosure in the Dynamic Market for Lemons</h1>
-<p class="paper-meta">Cyrus Aghamolla and <a href="https://shunsukematsuno.github.io/" rel="author">Shunsuke Matsuno</a><br/><time datetime="2026-12-23">December 23, 2026</time></p>
+<p class="paper-meta">Cyrus Aghamolla and Shunsuke Matsuno<br/><time datetime="2026-12-23">December 23, 2026</time></p>
 <p class="paper-links"><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4680389" target="_blank" rel="noopener" aria-label="SSRN page for Mandatory vs. Voluntary Disclosure in the Dynamic Market for Lemons">[SSRN]</a>
 <a href="https://shunsukematsuno.github.io/research/mandatory-voluntary-disclosure-dynamic-market-for-lemons/Aghamolla-Matsuno-Mandatory-vs-Voluntary-Disclosure-Dynamic-Market-for-Lemons.pdf" target="_blank" rel="noopener" aria-label="PDF of Mandatory vs. Voluntary Disclosure in the Dynamic Market for Lemons">[pdf]</a></p>
 </header>
+<a class="research-link" href="/research/">← Research</a>
 <details class="mobile"><summary>Table of Contents</summary><div><div class="bookmark"><a href="#abstract">Abstract</a></div>
 <div class="bookmark"><a href="#introduction">1 Introduction</a><details class="branch"><summary aria-label="Subsections of 1 Introduction"></summary><div><a href="#related-literature">1.1 Related literature</a></div></details></div>
 <div class="bookmark"><a href="#model">2 Model</a></div>

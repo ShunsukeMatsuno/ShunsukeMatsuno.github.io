@@ -81,7 +81,8 @@ Hugo copies the reader unchanged. For a fresh copy of the [abstract page metadat
 ## Keep the design consistent
 
 - Follow the site's [paper page](../layouts/research/single.html). Use a white background, Alegreya, dark text and dark green links. Put the title, author names, full draft date and `[SSRN] [pdf]` above the abstract. Use the SSRN URL and the PDF filename from the paper's front matter. The PDF lives at `/research/<slug>/<filename>` on the site. Omit unavailable links. Skip the banner and arXiv link.
-- Link Shunsuke Matsuno's name to [his homepage](https://shunsukematsuno.github.io/). For working papers, the full draft date is enough. Once published, add the journal citation and DOI below the authors.
+- Keep author names as plain text. For working papers, the full draft date is enough. Once published, add the journal citation and DOI below the authors.
+- Place “← Research” immediately above the Table of Contents on desktop and mobile, outside the collapsible section. Link to `/research/` in the same tab. Use the template’s dark green link with mint hover and no underline in either state. Check that only one link is visible at each width and that it returns to the Research list.
 - Keep the reading column at most 735 px wide. Use one column on phones. Keep acknowledgments expandable and the supplement on the same page. Preserve published numbering.
 - Copy the bookmark rows into both Contents lists. Show sections initially. A section title jumps to it. Its arrow expands just its subsections. Use a plain link when a section has no children. Keep the desktop sidebar collapsible and phone Contents closed until tapped.
 - For a revision, replace the same file, keep existing IDs where possible and repeat the PDF checks.
