@@ -5,6 +5,7 @@ year: 2026
 weight: 4
 ssrn: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6760918"
 pdf: "Liu-Matsuno-PCAOB-Monitoring-and-Auditor-Effort.pdf"
+status: "In-principle acceptance at The Accounting Review (Registered Report)"
 keywords: [
   "Audit Quality", "PCAOB", "Regulation", "Enforcement", "Auditor Effort", "Audit Oversight", "Dynamic Structural Estimation", "Regulatory Monitoring",
   "Auditing", "Audit Regulation", "Audit Inspections", "Audit Deficiencies", "Auditor Incentives", "Auditor Reputation",
